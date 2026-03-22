@@ -1,27 +1,49 @@
-Lanzamiento: Inicio del Proyecto de Aplicación (AgroSaco)
- 1. Planificación del Proyecto
-El proyecto se basa en un modelo de desarrollo ágil para garantizar entregas funcionales en cada etapa.
+Inicio del Proyecto de Aplicación (AgroClick)
+### 1. Planificación Detallada del Proyecto
+La planificación se estructura bajo una metodología Ágil (Scrum), permitiendo entregas incrementales y ajustes según el flujo real de Don Segundo.
 
-Gestión de Inventario Dinámico: El sistema permitirá el ingreso masivo de productos (papas, choclos, etc.) con trazabilidad por lote y fecha.
+Definición de Roles de Usuario: * Productor: Control total de inventario, visualización de ingresos proyectados vs. recaudados y gestión de precios por saco.
 
-Asignación Inteligente de Rutas: Optimización de las entregas basadas en la ubicación de los pedidos para reducir costos de combustible de los camiones.
+Chofer: Perfil operativo con hoja de ruta digital, escáner de entrega y billetera digital temporal para el recaudo.
 
-Control de Liquidaciones: Implementación de un libro mayor digital donde se registren las ventas cobradas por los choferes frente a la entrega física de los sacos.
+Cliente: Acceso a catálogo público con geolocalización para entregas precisas.
 
- 2. Diseño de la Aplicación
-El diseño se centrará en la usabilidad en condiciones de campo (alta luminosidad, dedos sucios y poco tiempo).
+Gestión de Inventario Dinámico: El sistema no solo contará sacos, sino que permitirá categorizar por tipo (Papa Chola, Esperanza, Choclo Dulce, etc.) y estado de madurez, enviando alertas cuando el stock esté próximo a agotarse.
 
-Interfaz del Chofer (Móvil): Botones de gran tamaño, contraste alto y modo de navegación por mapas integrado. Mínima introducción de texto (uso de selectores y estados).
+Optimización de Logística: Implementación de un algoritmo de "Carga Máxima" que evita que un chofer acepte más pedidos de los que físicamente caben en su camión.
 
-Interfaz del Cliente (Web): Diseño tipo "Catálogo rápido" donde el pedido se realice en máximo 3 pasos, sin necesidad de formularios complejos de registro.
+### 2. Diseño de la Aplicación y Experiencia de Usuario (UX/UI)
+El diseño está pensado para entornos de alta exigencia física y baja conectividad.
 
-Panel Administrativo (Productor): Visualización mediante gráficos de barras del stock disponible versus el dinero en ruta y el dinero recaudado.
+Arquitectura Mobile-First: La App del chofer se diseñará para ser operada con una sola mano. Los estados del pedido (Pendiente, En Ruta, Entregado, Cobrado) se manejarán mediante gestos simples (deslizar) para ahorrar tiempo.
 
- 3. Capacitación Inicial
-Para asegurar que la tecnología sea adoptada con éxito, se establece un programa de inducción:
+Modo de Funcionamiento Offline: Crucial para zonas rurales de Ambato o sectores sin señal. La aplicación guardará las transacciones y coordenadas GPS de forma local (local storage) y sincronizará automáticamente con el servidor de Don Segundo apenas detecte conexión 4G o Wi-Fi.
 
-Capacitación al Productor: Manejo de la consola administrativa, cómo cargar stock y cómo validar las liquidaciones de dinero que traen los choferes.
+Interfaz Administrativa (Dashboard): Un panel web para el productor con gráficos de KPI (Indicadores Clave de Desempeño) que muestren:
 
-Inducción a los Choferes: Simulación de una ruta completa: desde la carga de sacos, el uso del mapa, la marcación de "Entregado" y el cierre de caja diario en la aplicación.
+Ventas totales del día.
 
-Soporte de Adopción: Acompañamiento presencial durante los primeros 3 días de uso real para resolver dudas técnicas y ajustar configuraciones de red.
+Efectivo en manos de cada chofer en tiempo real.
+
+Mapa de calor de las zonas donde más se están pidiendo sacos.
+
+### 3. Capacitación Inicial y Soporte de Adopción
+La tecnología es tan buena como quienes la usan. El plan de capacitación se divide en tres niveles:
+
+Nivel Operativo (Choferes):
+
+Taller práctico sobre la marcación de "Cobrado": importancia de registrar cada dólar recibido para que el cierre de caja sea automático.
+
+Uso del mapa integrado para evitar perderse y optimizar el combustible.
+
+Nivel Administrativo (Don Segundo):
+
+Gestión de la "Billetera de Retorno": Cómo validar que el dinero físico que entrega el chofer coincida con el reporte digital de la app.
+
+Actualización de precios masiva ante cambios en el mercado mayorista.
+
+Soporte de Marcha Blanca:
+
+Durante la primera semana, se establecerá un canal de soporte directo por WhatsApp para resolver errores de sincronización o dudas de los usuarios en tiempo real.
+
+Reunión de retroalimentación tras los primeros 5 días para ajustar botones o flujos que resulten confusos en la práctica.
